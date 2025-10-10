@@ -1,0 +1,26 @@
+there would be 4 commmands
+
+add: 
+ [ { id: 1, description: 'test', isDone: false, inProg: false } ]
+read:
+ if tasks.json exist 
+      return parse(task.json)
+
+  else
+     return consolelog('no task exist', [])
+
+delete:
+  
+ if tasks.json exist 
+         delete json corresponding with id  
+  else
+     return consolelog('such task doesnt exist')
+
+update:
+ 
+ if tasks.json exist 
+
+         update task json corresponding with id  
+  else
+     return consolelog('no task exist', [])
+
