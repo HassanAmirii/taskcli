@@ -1,1 +1,9 @@
-[{"id":887,"description":"play game","isDone":false,"inProg":false},{"id":62,"description":"buy food","isDone":false,"inProg":false}]
+[
+  {
+    "id": 887,
+    "description": "go to market",
+    "isDone": false,
+    "inProg": false
+  },
+  { "id": 62, "description": "i love zen", "isDone": false, "inProg": false }
+]

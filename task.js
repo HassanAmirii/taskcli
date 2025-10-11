@@ -3,6 +3,7 @@ const path = require("path");
 const tasksFilePath = path.join(__dirname, "tasks.json");
 const argCommand = process.argv[2];
 const argDescription = process.argv.slice(3);
+const argSecondDescription = process.argv.slice(4);
 
 const idNum = Math.floor(Math.random() * 1000);
 if (argCommand === "read") {
@@ -15,8 +16,9 @@ if (argCommand === "read") {
   const content = argDescription[0];
   console.log(deleteTask(content));
 } else if (argCommand === "update") {
-  const content = argDescription[0];
-  console.log(updateTask(content));
+  const targetID = argDescription[0];
+  const descriptionContent = argSecondDescription[0];
+  console.log(updateTask(targetID, descriptionContent));
 }
 
 // commands and logic handlers
@@ -69,10 +71,24 @@ function deleteTask(targetID) {
   }
 }
 
-function updateTask(targetID) {
-  const tasks = loadTask();
-  const idToUpdate = Number(targetID);
-  const findTask = tasks.find(function (element) {
-    return element === idToUpdate;
-  });
+function updateTask(targetID, descriptionContent) {
+  try {
+    const tasks = loadTask();
+    const idToUpdate = Number(targetID);
+    const findTask = tasks.find(function (element) {
+      return element.id === idToUpdate;
+    });
+    if (findTask) {
+      const newTaskList = tasks.filter((task) => task.id !== idToUpdate);
+      findTask["description"] = descriptionContent;
+      newTaskList.push(findTask);
+      fs.writeFileSync(tasksFilePath, JSON.stringify(newTaskList));
+      console.log("succesfully updated task");
+      return findTask;
+    } else {
+      return `no task with id ${targetID} exist!`;
+    }
+  } catch (error) {
+    console.error(error);
+  }
 }
